@@ -1,0 +1,17 @@
+{
+  "calendarSetup": {
+    "calendarName": "Garage Door Service Calendar",
+    "calendarType": "Round Robin (Service-based)",
+    "slotDuration": 120,
+    "slotInterval": 60,
+    "bufferTime": 15,
+    "appointmentsPerSlot": 1,
+    "preSchedulingNotice": 1,
+    "bookingWindowDays": 14,
+    "officeHours": {
+      "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "start": "07:00 AM",
+      "end": "07:00 PM"
+    }
+  }
+}

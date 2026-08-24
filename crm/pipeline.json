@@ -1,0 +1,15 @@
+{
+  "pipelineName": "Missed Call Recovery Pipeline",
+  "stages": [
+    { "index": 1, "name": "New Lead", "description": "Incoming leads created via web forms, ads, or manual entry." },
+    { "index": 2, "name": "Missed Call", "description": "Triggered instantly when a phone call is missed." },
+    { "index": 3, "name": "SMS Auto-Response Sent", "description": "Initial text message has been dispatched to the customer." },
+    { "index": 4, "name": "AI Conversing / Qualifying", "description": "Active SMS-based conversation is in progress via OpenAI." },
+    { "index": 5, "name": "Lead Qualified", "description": "AI has successfully gathered Name, Address, Issue, and Urgency." },
+    { "index": 6, "name": "Appointment Booked", "description": "Customer has chosen a slot and the job is booked on the calendar." },
+    { "index": 7, "name": "Job Completed", "description": "Field technician has finished the work on-site." },
+    { "index": 8, "name": "Review Requested", "description": "Post-job Google review SMS has been dispatched." },
+    { "index": 9, "name": "Review Completed", "description": "The customer has submitted review feedback." },
+    { "index": 10, "name": "Lost / Inactive", "description": "Lead opted out, became unresponsive, or was manually archived." }
+  ]
+}

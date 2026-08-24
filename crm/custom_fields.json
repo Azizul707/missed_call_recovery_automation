@@ -1,0 +1,41 @@
+{
+  "customFields": [
+    {
+      "fieldName": "Issue Type",
+      "apiKey": "issue_type",
+      "fieldType": "Single Select Dropdown",
+      "options": [
+        "Broken Spring",
+        "Opener Issue",
+        "Off-Track Door",
+        "Cable Snap",
+        "Maintenance / Tune-up",
+        "New Installation",
+        "Other"
+      ],
+      "description": "The specific garage door problem reported by the customer."
+    },
+    {
+      "fieldName": "Emergency Level",
+      "apiKey": "emergency_level",
+      "fieldType": "Single Select Dropdown",
+      "options": [
+        "Urgent",
+        "Standard"
+      ],
+      "description": "Urgency status of the request (e.g., Urgent if a car is trapped inside)."
+    },
+    {
+      "fieldName": "Service Address",
+      "apiKey": "service_address",
+      "fieldType": "Text",
+      "description": "The physical job location provided by the customer."
+    },
+    {
+      "fieldName": "Preferred Time",
+      "apiKey": "preferred_time",
+      "fieldType": "Text",
+      "description": "The customer's preferred appointment window (e.g., Today Afternoon, Tomorrow AM)."
+    }
+  ]
+}

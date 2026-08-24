@@ -1,0 +1,17 @@
+{
+  "userAssignmentPolicy": {
+    "defaultAssignedUser": {
+      "name": "Primary Dispatcher / Technician",
+      "role": "Lead Routing & Dispatch",
+      "notificationEnabled": true
+    },
+    "roundRobinDistribution": {
+      "strategy": "Calendar-driven Assignment",
+      "description": "When booked via the Round Robin calendar, GHL automatically assigns the contact to the technician who owns the confirmed timeslot."
+    },
+    "automationRules": {
+      "onMissedCall": "Keep unassigned or assign to central dispatcher for triage.",
+      "onBookingConfirmed": "Instantly assign contact and opportunity to the booking technician in GHL."
+    }
+  }
+}

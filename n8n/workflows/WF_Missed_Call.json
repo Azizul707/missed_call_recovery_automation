@@ -1,0 +1,536 @@
+{
+  "name": "WF_Missed_Call",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "f755fa9e-3786-41ae-b522-3987f960676f",
+        "options": {
+          "responseCode": {
+            "values": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -256,
+        -96
+      ],
+      "id": "49b2263c-1a64-4868-ae7f-c899b20cb0e2",
+      "name": "Inbound Missed Call",
+      "webhookId": "f755fa9e-3786-41ae-b522-3987f960676f"
+    },
+    {
+      "parameters": {
+        "url": "=https://services.leadconnectorhq.com/contacts/{{ $('If: Validate Webhook Payload').item.json.body.contact_id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpMultipleHeadersAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        416,
+        -96
+      ],
+      "id": "03c3055d-88d2-4853-9905-4426bfed9096",
+      "name": "HTTP Request: GHL Fetch Contact",
+      "credentials": {
+        "httpMultipleHeadersAuth": {
+          "id": "ZJThdoJdT8glDv5A",
+          "name": "GoHighLevel API v2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "21f35360-a97c-4182-8fbf-1ac0d2276d3e",
+              "leftValue": "={{ $json.body.phone }}",
+              "rightValue": "={{ $json.body.phone }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -32,
+        -80
+      ],
+      "id": "da1dd502-64ca-44cc-9984-8109b9c2f80f",
+      "name": "If: Validate Webhook Payload"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2ad989c2-c6ae-4dd5-8443-3563a856b6ad",
+              "leftValue": "={{ ($('HTTP Request: GHL Fetch Contact').item.json.contact.tags || []).includes('mc-sms-sent') || ($('HTTP Request: GHL Fetch Contact').item.json.contact.tags || []).includes('mc-ai-conversing') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        864,
+        0
+      ],
+      "id": "e69dc132-0512-4a14-8ebb-a9330665aa11",
+      "name": "If: Check for Duplicate Run"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "0WsFujxR4B7XUon9",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/0WsFujxR4B7XUon9",
+          "cachedResultName": "WF_Config"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        192,
+        -96
+      ],
+      "id": "0dd07748-d217-4fd9-aeff-d639ed022039",
+      "name": "Execute Workflow: Fetch Config"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "481b2e12-f513-4f9c-80d6-42d7092b352c",
+              "leftValue": "={{ \n  (() => {\n    // GHL লোকেশন এপিআই থেকে আসা টাইমজোন রিড করা\n    const tz = ($('Execute Workflow: Fetch Config').item.json.business || {}).timezone || 'America/Chicago';\n    \n    // নতুন তৈরি করা রুট workingHours অবজেক্ট রিড করা\n    const startHour = ($('Execute Workflow: Fetch Config').item.json.workingHours || {}).start || 7;\n    const endHour = ($('Execute Workflow: Fetch Config').item.json.workingHours || {}).end || 19;\n    \n    const formatter = new Intl.DateTimeFormat('en-US', {\n      timeZone: tz,\n      hour: 'numeric',\n      hour12: false\n    });\n    \n    const currentHourInTz = parseInt(formatter.format(new Date()), 10);\n    \n    return currentHourInTz >= startHour && currentHourInTz < endHour;\n  })()\n}}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1088,
+        0
+      ],
+      "id": "34f2694e-62e5-4db4-bf3a-76086aded0b1",
+      "name": "If: Is Business Hours"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://services.leadconnectorhq.com/contacts/{{ $('HTTP Request: GHL Fetch Contact').item.json.contact.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpMultipleHeadersAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"tags\": [\n    \"mc-missed-call\"\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1312,
+        0
+      ],
+      "id": "f41a9886-2c24-498c-9258-263e4068dbe0",
+      "name": "HTTP Request: GHL Update Contact",
+      "retryOnFail": true,
+      "waitBetweenTries": 200,
+      "credentials": {
+        "httpMultipleHeadersAuth": {
+          "id": "ZJThdoJdT8glDv5A",
+          "name": "GoHighLevel API v2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://services.leadconnectorhq.com/opportunities/pipelines?locationId={{ $('If: Validate Webhook Payload').item.json.body.location.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpMultipleHeadersAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1536,
+        0
+      ],
+      "id": "9ba5345f-a1ae-4303-84df-20f3ebe3e2a3",
+      "name": "HTTP Request: GHL Fetch Pipelines",
+      "retryOnFail": false,
+      "waitBetweenTries": 200,
+      "credentials": {
+        "httpMultipleHeadersAuth": {
+          "id": "ZJThdoJdT8glDv5A",
+          "name": "GoHighLevel API v2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const pipelines = $('HTTP Request: GHL Fetch Pipelines').item.json.pipelines || [];\n\n// নাম মিলিয়ে পাইপলাইন আইডি খুঁজে বের করা\nconst targetPipeline = pipelines.find(p => p.name === 'Missed Call Recovery Pipeline');\n\nif (!targetPipeline) {\n  throw new Error('Missed Call Recovery Pipeline not found in GHL sub-account. Please check spelling in GHL.');\n}\n\n// পাইপলাইনের ভেতর থেকে \"Missed Call\" নামক স্টেজ আইডি খুঁজে বের করা\nconst targetStage = (targetPipeline.stages || []).find(s => s.name === 'Missed Call');\n\nif (!targetStage) {\n  throw new Error('Stage \"Missed Call\" not found in the pipeline. Please check stage spelling in GHL.');\n}\n\nreturn {\n  pipelineId: targetPipeline.id,\n  stageId: targetStage.id\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        0
+      ],
+      "id": "e7387267-7d7b-4cfb-8051-73f83e7dadae",
+      "name": "JS: Parse Pipeline & Stage IDs"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://services.leadconnectorhq.com/opportunities/",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpMultipleHeadersAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"pipelineId\": \"{{ $('JS: Parse Pipeline & Stage IDs').item.json.pipelineId }}\",\n  \"locationId\": \"{{ $('If: Validate Webhook Payload').item.json.body.location.id }}\",\n  \"contactId\": \"{{ $('HTTP Request: GHL Fetch Contact').item.json.contact.id }}\",\n  \"name\": \"{{ $('HTTP Request: GHL Fetch Contact').item.json.contact.firstName }} {{ $('HTTP Request: GHL Fetch Contact').item.json.contact.lastName || '' }} - Missed Call\",\n  \"status\": \"open\",\n  \"pipelineStageId\": \"{{ $('JS: Parse Pipeline & Stage IDs').item.json.stageId }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1984,
+        0
+      ],
+      "id": "b8e83447-13bd-4bc9-b9a8-76b3165aa7e2",
+      "name": "HTTP Request: GHL Create Opportunity",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpMultipleHeadersAuth": {
+          "id": "ZJThdoJdT8glDv5A",
+          "name": "GoHighLevel API v2"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/conversations/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpMultipleHeadersAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "type",
+              "value": "SMS"
+            },
+            {
+              "name": "contactId",
+              "value": "={{ $('HTTP Request: GHL Fetch Contact').item.json.contact.id }}"
+            },
+            {
+              "name": "message",
+              "value": "={{ (() => { const tz = ($('Execute Workflow: Fetch Config').item.json.business || {}).timezone || 'America/Chicago'; const startHour = ($('Execute Workflow: Fetch Config').item.json.workingHours || {}).start || 7; const endHour = ($('Execute Workflow: Fetch Config').item.json.workingHours || {}).end || 19; const is24x7 = ($('Execute Workflow: Fetch Config').item.json.business || {}).emergencyService24x7 || false; const formatter = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hour12: false }); const currentHourInTz = parseInt(formatter.format(new Date()), 10); const isOpen = currentHourInTz >= startHour && currentHourInTz < endHour; if (isOpen) { return $('Execute Workflow: Fetch Config').item.json.sms.initialText; } else { return is24x7 ? 'Hi! We just missed your call. Our office is currently closed, but we monitor emergency garage door repairs 24/7. Is this an emergency?' : 'Hi! We just missed your call. Our office is currently closed. We have received your request and will call you back first thing tomorrow morning!'; } })() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2256,
+        -16
+      ],
+      "id": "0193bfc9-b0be-4c7e-a7b0-3365dfafbf56",
+      "name": "HTTP Request: GHL Send SMS",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpMultipleHeadersAuth": {
+          "id": "ZJThdoJdT8glDv5A",
+          "name": "GoHighLevel API v2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c7229d1a-923a-4861-8dcf-49c26af3389c",
+              "leftValue": "={{ ($('HTTP Request: GHL Fetch Contact').item.json.contact.tags || []).includes('mc-booked') }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "944a6db4-51ec-47f0-8f09-4ff263a99adc",
+              "leftValue": "={{ $('HTTP Request: GHL Fetch Contact').item.json.contact.opportunityStatus || '' }}",
+              "rightValue": "open",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        640,
+        -96
+      ],
+      "id": "5ce7aa52-e4bf-445d-8cff-f4fe144515f7",
+      "name": "If: Is Active Customer"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/tasks/",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpMultipleHeadersAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"title\": \"URGENT: Active Client Missed Call\",\n  \"body\": \"Active client {{ $('HTTP Request: GHL Fetch Contact').item.json.contact.firstName }} {{ $('HTTP Request: GHL Fetch Contact').item.json.contact.lastName || '' }} ({{ $('HTTP Request: GHL Fetch Contact').item.json.contact.phone }}) called and missed. Please callback immediately.\",\n  \"dueDate\": \"{{ new Date(Date.now() + 60 * 60 * 1000).toISOString() }}\",\n  \"contactId\": \"{{ $('HTTP Request: GHL Fetch Contact').item.json.contact.id }}\",\n  \"assignedTo\": \"{{ $('Execute Workflow: Fetch Config').item.json.crm.assignedUserId }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        864,
+        -192
+      ],
+      "id": "0f529712-3358-4898-9dc8-6da06de8bbf8",
+      "name": "GHL Create Urgent Task",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpMultipleHeadersAuth": {
+          "id": "ZJThdoJdT8glDv5A",
+          "name": "GoHighLevel API v2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Inbound Missed Call": {
+      "main": [
+        [
+          {
+            "node": "If: Validate Webhook Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If: Validate Webhook Payload": {
+      "main": [
+        [
+          {
+            "node": "Execute Workflow: Fetch Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request: GHL Fetch Contact": {
+      "main": [
+        [
+          {
+            "node": "If: Is Active Customer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Workflow: Fetch Config": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request: GHL Fetch Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If: Check for Duplicate Run": {
+      "main": [
+        [],
+        [
+          {
+            "node": "If: Is Business Hours",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If: Is Business Hours": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request: GHL Update Contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request: GHL Update Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request: GHL Update Contact": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request: GHL Fetch Pipelines",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request: GHL Fetch Pipelines": {
+      "main": [
+        [
+          {
+            "node": "JS: Parse Pipeline & Stage IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JS: Parse Pipeline & Stage IDs": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request: GHL Create Opportunity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request: GHL Create Opportunity": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request: GHL Send SMS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If: Is Active Customer": {
+      "main": [
+        [
+          {
+            "node": "GHL Create Urgent Task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If: Check for Duplicate Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "0dbf576b-ed3d-49b5-a13c-386146196e3b",
+  "meta": {
+    "instanceId": "5f00bba974abf03cb5183d4d65f8a9645a781b04770df6a7d08284fca87d50b3"
+  },
+  "nodeGroups": [],
+  "id": "YxyQNeg0fQK5IL8h",
+  "tags": []
+}

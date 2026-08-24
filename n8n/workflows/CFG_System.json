@@ -1,0 +1,64 @@
+{
+  "parameters": {
+    "mode": "set",
+    "fields": {
+      "values": [
+        {
+          "name": "business",
+          "type": "object",
+          "value": {
+            "name": "QuickFix Garage Doors",
+            "website": "https://quickfixgaragedoors.com",
+            "phone": "+15125550199",
+            "timezone": "America/Chicago",
+            "workingHours": {
+              "start": 7,
+              "end": 19
+            }
+          }
+        },
+        {
+          "name": "crm",
+          "type": "object",
+          "value": {
+            "pipelineId": "missed_call_recovery_pipeline",
+            "calendarId": "NmfUvFb4kuOHfivnM",
+            "assignedUserId": "staff_john_doe_id",
+            "customFields": {
+              "issue_type": "issue_type",
+              "emergency_level": "emergency_level",
+              "service_address": "service_address",
+              "preferred_time": "preferred_time"
+            }
+          }
+        },
+        {
+          "name": "sms",
+          "type": "object",
+          "value": {
+            "initialText": "Hi! We just missed your call because we are out on a repair job. How can we help you with your garage door today?",
+            "tone": "Friendly & Urgent",
+            "maxFollowUpAttempts": 3
+          }
+        },
+        {
+          "name": "ai",
+          "type": "object",
+          "value": {
+            "model": "gpt-4o-mini",
+            "temperature": 0.3,
+            "maxTokens": 150
+          }
+        }
+      ]
+    }
+  },
+  "id": "set-client-config-node-id",
+  "name": "Edit Fields: Client Config",
+  "type": "n8n-nodes-base.set",
+  "typeVersion": 3.4,
+  "position": [
+    250,
+    180
+  ]
+}

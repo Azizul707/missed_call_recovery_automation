@@ -1,0 +1,127 @@
+{
+  "name": "WF_Config",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -576,
+        16
+      ],
+      "id": "f9cab013-2ec1-4eaf-b341-d0ccc4c76228",
+      "name": "clients_config",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "url": "=https://services.leadconnectorhq.com/locations/83UMxVMDM43ZisDnSjKI",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpMultipleHeadersAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -368,
+        16
+      ],
+      "id": "df726e66-3bbb-4f02-9b29-70a9a814b7cf",
+      "name": "HTTP Request: GHL Fetch Location",
+      "credentials": {
+        "httpMultipleHeadersAuth": {
+          "id": "ZJThdoJdT8glDv5A",
+          "name": "GoHighLevel API v2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7989a793-5649-476f-8102-8c70fcbf66d2",
+              "name": "=business",
+              "value": "={\n  \"name\": \"{{ $json.location.name }}\",\n  \"phone\": \"{{ $json.location.phone }}\",\n  \"timezone\": \"{{ $json.location.timezone }}\",\n  \"emergencyService24x7\": true,\n}",
+              "type": "object"
+            },
+            {
+              "id": "cc87aea8-f55d-4d57-9c68-5a94f3957dbc",
+              "name": "crm",
+              "value": "={\n  \"pipelineId\": \"missed_call_recovery_pipeline\",\n  \"calendarId\": \"NmfUvFb4kuOHfivnMPjX\",\n  \"assignedUserId\": \"YOUR_REAL_STAFF_ID\",\n  \"customFields\": {\n    \"issue_type\": \"issue_type\",\n    \"emergency_level\": \"emergency_level\",\n    \"service_address\": \"service_address\",\n    \"preferred_time\": \"preferred_time\"\n  }\n}",
+              "type": "object"
+            },
+            {
+              "id": "fd81377e-0c83-42fe-a0a7-4d8937d98501",
+              "name": "sms",
+              "value": "={{\n{\n  \"initialText\": `Hi! Sorry we missed your call. We're out on a repair job but want to help. To get you scheduled fastest, reply with the number of your issue:\n1. Door Won’t Open / Close\n2. Opener / Remote Problem\n3. Broken Spring / Cable\n4. Off-Track / Damaged Door\n5. Quote / New Door / Other`,\n  \"tone\": \"Friendly & Urgent\",\n  \"maxFollowUpAttempts\": 3\n}\n}}",
+              "type": "object"
+            },
+            {
+              "id": "5bc9ef75-e2f8-433d-b299-6167895e62bc",
+              "name": "ai",
+              "value": "={\n  \"model\": \"gpt-4o-mini\",\n  \"temperature\": 0.3,\n  \"maxTokens\": 150\n}",
+              "type": "object"
+            },
+            {
+              "id": "830f5321-6e8a-4340-acd6-5e0a06746159",
+              "name": "workingHours",
+              "value": "={   \"start\": 7,   \"end\": 19 }",
+              "type": "object"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -160,
+        16
+      ],
+      "id": "70dc6901-1636-4be5-b547-ce5827234b44",
+      "name": "Edit Fields: Client Config"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "clients_config": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request: GHL Fetch Location",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request: GHL Fetch Location": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields: Client Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "31d5d5e0-aca8-48b6-9729-cbf352773113",
+  "meta": {
+    "instanceId": "5f00bba974abf03cb5183d4d65f8a9645a781b04770df6a7d08284fca87d50b3"
+  },
+  "nodeGroups": [],
+  "id": "0WsFujxR4B7XUon9",
+  "tags": []
+}

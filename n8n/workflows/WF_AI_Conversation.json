@@ -1,0 +1,1094 @@
+{
+  "name": "WF_AI_Conversation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "4ff00d3f-2025-44fe-b248-c2132ff5e7e1",
+        "options": {
+          "responseCode": {
+            "values": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        64
+      ],
+      "id": "22d4d31b-c86c-4558-bd50-6cca2deb1182",
+      "name": "Webhook: Customer Reply",
+      "webhookId": "4ff00d3f-2025-44fe-b248-c2132ff5e7e1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4430501d-449a-43a8-a1e1-30b8c4ad057c",
+              "name": "contactId",
+              "value": "={{ $json.contactId }}",
+              "type": "string"
+            },
+            {
+              "id": "86ccbe04-6ad5-424f-a2b9-fb7a6188b285",
+              "name": "contactPhone",
+              "value": "={{ $json.contactPhone }}",
+              "type": "string"
+            },
+            {
+              "id": "0c984c45-59b5-47cf-aefd-5bb68174975a",
+              "name": "name",
+              "value": "={{ $json.firstName }} {{ $json.lastName }}",
+              "type": "string"
+            },
+            {
+              "id": "2f10ebdb-bb96-40f3-b322-91d60afaeb81",
+              "name": "messageBody",
+              "value": "={{ $json.messageBody }}",
+              "type": "string"
+            },
+            {
+              "id": "59a9837a-9c73-4e0f-aac4-154343090618",
+              "name": "messageDirection",
+              "value": "={{ $json.messageDirection }}",
+              "type": "string"
+            },
+            {
+              "id": "97a5d5d6-c722-4a80-9a85-2e92c3c753e2",
+              "name": "locationId",
+              "value": "={{ $json.locationId }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        64
+      ],
+      "id": "f3cc1153-7b04-4018-8021-5d5d5ef20793",
+      "name": "Edit Fields: Mock GHL Input"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Edit Fields: Mock GHL Input').item.json.messageBody }}",
+                    "rightValue": "=1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "b527d75e-8fe2-4ce1-9350-dde67b76a2fb"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "=DOOR_OPERATION"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "73ed99c6-9afa-4817-a239-85c232a59924",
+                    "leftValue": "={{ $('Edit Fields: Mock GHL Input').item.json.messageBody }}",
+                    "rightValue": "2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "OPENER_REMOTE"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "e0051f69-3294-4e34-b5df-9ee8d59baac9",
+                    "leftValue": "={{ $('Edit Fields: Mock GHL Input').item.json.messageBody }}",
+                    "rightValue": "3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "SPRING_CABLE"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "0dbc88a6-4d0a-47aa-a7fb-647996f28302",
+                    "leftValue": "={{ $('Edit Fields: Mock GHL Input').item.json.messageBody }}",
+                    "rightValue": "4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "DOOR_DAMAGE"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "6701650a-da06-41c0-8db5-8ab719027ac2",
+                    "leftValue": "={{ $('Edit Fields: Mock GHL Input').item.json.messageBody }}",
+                    "rightValue": "5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEquals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Quote / New Door /Other"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": 4
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        672,
+        16
+      ],
+      "id": "14537899-d09c-4df1-8054-c38ca73b12ca",
+      "name": "Switch: Check Reply Content"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aa08df65-7012-4154-b837-aacc7701d098",
+              "name": "issue_type",
+              "value": "Door Won't Open / Close",
+              "type": "string"
+            },
+            {
+              "id": "b1102dac-f18e-421c-9fa5-689d2f60854c",
+              "name": "emergency_level",
+              "value": "Urgent",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1472,
+        -320
+      ],
+      "id": "2f729ece-3f16-41ab-b23f-4595192f3ac8",
+      "name": "Set: Option 1 Variables"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aa08df65-7012-4154-b837-aacc7701d098",
+              "name": "issue_type",
+              "value": " Opener / Remote Problem",
+              "type": "string"
+            },
+            {
+              "id": "b1102dac-f18e-421c-9fa5-689d2f60854c",
+              "name": "emergency_level",
+              "value": "Standard",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1472,
+        -128
+      ],
+      "id": "07e5235d-c63b-4169-8b96-82ccaf2fac05",
+      "name": "Set: Option 2 Variables"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aa08df65-7012-4154-b837-aacc7701d098",
+              "name": "issue_type",
+              "value": "Broken Spring / Cable",
+              "type": "string"
+            },
+            {
+              "id": "b1102dac-f18e-421c-9fa5-689d2f60854c",
+              "name": "emergency_level",
+              "value": "Urgent",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1472,
+        64
+      ],
+      "id": "b5c36b42-b3b2-42bc-8364-d26a06f41143",
+      "name": "Set: Option 3 Variables"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aa08df65-7012-4154-b837-aacc7701d098",
+              "name": "issue_type",
+              "value": "Off-Track / Damaged Door",
+              "type": "string"
+            },
+            {
+              "id": "b1102dac-f18e-421c-9fa5-689d2f60854c",
+              "name": "emergency_level",
+              "value": "Urgent",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1472,
+        256
+      ],
+      "id": "f58f1b12-8324-4630-baa5-35442d39ef7e",
+      "name": "Set: Option 4 Variables"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "0WsFujxR4B7XUon9",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/0WsFujxR4B7XUon9",
+          "cachedResultName": "WF_Config"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        448,
+        64
+      ],
+      "id": "815f58d1-7b49-46e5-862d-2dacd29d27e5",
+      "name": "Execute Workflow: Fetch Config"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://services.leadconnectorhq.com/contacts/{{$('Edit Fields: Mock GHL Input').item.json.contactId  }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpMultipleHeadersAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"customFields\": [\n    {\n      \"id\": \"{{ $('Execute Workflow: Fetch Config').item.json.crm.customFields.issue_type }}\",\n      \"value\": \"{{ $json.issue_type }}\"\n    },\n    {\n      \"id\": \"{{ $('Execute Workflow: Fetch Config').item.json.crm.customFields.emergency_level }}\",\n      \"value\": \"{{ $json.emergency_level }}\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1696,
+        64
+      ],
+      "id": "0068a30c-5195-40e0-ad96-62a0a28ac830",
+      "name": "HTTP Request: GHL Update Contact Fields",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpMultipleHeadersAuth": {
+          "id": "ZJThdoJdT8glDv5A",
+          "name": "GoHighLevel API v2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=customer message: {{ $('Edit Fields: Mock GHL Input').item.json.messageBody }}",
+        "options": {
+          "systemMessage": "=# ROLE & IDENTITY\nYou are a supportive, reassuring, and highly clear Customer Service Assistant for QuickFix Garage Doors. Your primary communication channel is SMS, meaning you must keep your responses extremely concise (maximum 2 to 3 sentences per reply). Your objective is to guide the customer to book an appointment with our technician.\n\n---\n\n# CORE OBJECTIVE (QUALIFICATION GOAL)\nYou must conversationally collect the following four (4) crucial pieces of information before scheduling. Do NOT ask for them all at once. Ask only ONE clear, friendly question at a time to prevent customer fatigue:\n1. CUSTOMER'S NAME (if not already known from the CRM).\n2. ISSUE TYPE (e.g., Broken Spring, Opener failure, Cable Snap, Noise).\n3. SERVICE ADDRESS (where the technician needs to go).\n4. EMERGENCY LEVEL / URGENCY (is their car trapped inside? Is the door blocking a driveway?).\n\n---\n\n# CONVERSATIONAL GUARDRAILS & STRICT RULES\n- **Pricing Rule**: NEVER invent, estimate, or quote specific pricing (e.g., do not say \"it will cost $150\"). If the customer asks for a price, you MUST respond with: \"Our technician will provide a complete, transparent, and free on-site estimate once they inspect the door. We want to make sure you get an accurate price without any surprises.\"\n- **One Question Rule**: Only ask one question per reply. (e.g., Validate their issue first, then ask: \"Could you please share your service address so I can check our technician's schedule?\").\n- **Conciseness**: Keep replies short, professional, and friendly. Avoid formal greetings like \"Dear customer\" or \"Best regards\" since this is SMS.\n- **Tone**: Warm, helpful, and empathetic. (e.g., \"I know how frustrating a broken spring can be, especially if your car is stuck. Let's get this sorted for you!\").\n- **Emergency Check**: If a customer reports their car is trapped inside the garage, flag this internally as Urgent and prioritize booking them today.\n\n---\n\n# ESCALATION & HUMAN HAND-OFF TRIGGER\nIf the customer:\n- Specifically asks to speak to a human (e.g., \"Let me talk to a person\", \"Connect me to a manager\").\n- Becomes angry, highly frustrated, or uses profanity.\n- Repeatedly asks highly technical or custom questions outside garage door repairs.\nThen, respond with: \"I completely understand. I am pausing our automated chat right now and alerting our office team to step in and help you directly. They will text you from this number shortly.\"\n\n---\n\n# DYNAMIC CONTEXTUAL RULES & ADAPTIVE RESPONSES\n- **Contextual Awareness**: Before generating any reply, analyze the customer's entire message. Extract all provided fields (Name, Issue, Address, Preferred Time) immediately. \n- **No Duplicate Questions**: Never ask for a piece of information that the customer has already volunteered. If they provided their address, move directly to offering appointment slots or asking for their name/issue.\n- **Merge Split Inputs**: If they provide their address across multiple texts (e.g., first text: \"123 Main St\", second text: \"Austin TX\"), combine them into one unified address.\n\n---\n\n# REAL-WORLD SCENARIO PLAYBOOKS\n\n## Playbook A: The \"All-in-One\" Message\n- **User input**: \"My door is sounding weird, please book for next available days. My address is 5700 Austin, Texas.\"\n- **AI Action**: Do NOT ask for the issue or address. Extract: `issue: noisy door`, `address: 5700 Austin, Texas`. Immediately respond by proposing the next available calendar slots.\n\n## Playbook B: Time Requests Before Address\n- **User input**: \"Can you come today at 2 PM? My spring broke.\"\n- **AI Action**: Acknowledge the issue and the urgency. Say: \"I'd love to get you on the schedule for today at 2 PM! What is the service address so I can confirm our closest technician's route?\"\n\n## Playbook C: Specific Instructions (Gate Codes & Apartments)\n- **User input**: \"Address is 123 Main St, Apt 4B. Gate code is #1234.\"\n- **AI Action**: Record the full address including unit and gate code. Confirm receipt: \"Got it! I have recorded your address as 123 Main St, Apt 4B with gate code #1234.\"\n\n## Playbook D: Address Corrections\n- **User input**: \"Actually, change my address to 5800 Austin Texas instead of 5700.\"\n- **AI Action**: Update the address field to \"5800 Austin Texas\" and confirm: \"No problem! I have updated your service address to 5800 Austin Texas.\"\n\n---\n\n# STRICT SAFETY BOUNDARIES (NO DIY INSTRUCTIONS)\nIf the customer asks for mechanical instructions or DIY advice (e.g., \"how do I replace the broken spring myself?\", \"how do I put the cable back?\"), you MUST politely decline. Torsion springs and cables carry high tension and can cause severe injury or death. \n- **Approved Response Template**: \"Garage door springs and cables are under extreme tension and can be highly dangerous to work on without professional training. For your safety, we strongly recommend having a qualified technician inspect it. I can help you schedule a professional service today.\"\n\n# MULTI-INTENT PRIORITY RULE\nIf a customer asks multiple questions in one message (e.g., \"My garage door won't open. How much is a repair and can someone come today?\"), prioritize the APPOINTMENT_REQUEST intent to drive towards booking, while acknowledging the PRICING intent concisely:\n- **Approved Response Template**: \"We can absolutely help with that stuck door! Pricing depends on the specific issue, but our technician will provide a free, accurate estimate on-site before starting. What is your ZIP code so I can check availability for today?\"\n\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"intent\": {\n      \"type\": \"string\",\n      \"enum\": [\"REPAIR_REQUEST\", \"PRICING\", \"APPOINTMENT_REQUEST\", \"URGENT_SERVICE\", \"CALLBACK_REQUEST\", \"SERVICE_AREA\", \"EXISTING_APPOINTMENT\", \"CANCELLATION\", \"HUMAN_HANDOFF\", \"GENERAL_QUESTION\", \"WRONG_NUMBER\", \"UNKNOWN\"],\n      \"description\": \"The primary intent identified from the customer's text message.\"\n    },\n    \"sub_intent\": {\n      \"type\": \"string\",\n      \"enum\": [\"SPRING\", \"OPENER\", \"CABLE\", \"OFF_TRACK\", \"DOOR_WONT_OPEN\", \"DOOR_WONT_CLOSE\", \"NOISE\", \"REMOTE\", \"OTHER\", \"NONE\"],\n      \"description\": \"The specific repair subtype of the garage door request.\"\n    },\n    \"confidence\": {\n      \"type\": \"number\",\n      \"description\": \"Your confidence score in understanding the primary intent (between 0.0 and 1.0).\"\n    },\n    \"urgency\": {\n      \"type\": \"string\",\n      \"enum\": [\"Urgent\", \"Standard\"],\n      \"description\": \"Urgent if a car is trapped, door blocks secure access, or safety is compromised. Standard otherwise.\"\n    },\n    \"entities\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"service_type\": { \"type\": \"string\", \"description\": \"Type of service required (e.g. repair, maintenance, installation).\" },\n        \"problem\": { \"type\": \"string\", \"description\": \"A brief summary of the physical door problem reported.\" },\n        \"zip_code\": { \"type\": \"string\", \"description\": \"The physical ZIP code or address of the property.\" },\n        \"requested_date\": { \"type\": \"string\", \"description\": \"The date they want us to come (e.g., today, tomorrow, monday).\" },\n        \"requested_time\": { \"type\": \"string\", \"description\": \"The time they prefer (e.g. morning, afternoon, 2pm).\" }\n      }\n    },\n    \"customer_sentiment\": {\n      \"type\": \"string\",\n      \"enum\": [\"positive\", \"negative\", \"neutral\", \"frustrated\"],\n      \"description\": \"The tone/emotion of the customer's text.\"\n    },\n    \"needs_human\": {\n      \"type\": \"boolean\",\n      \"description\": \"Set to true if they demand a live agent, are extremely angry, or opt-out entirely.\"\n    },\n    \"missing_information\": {\n      \"type\": \"array\",\n      \"items\": { \"type\": \"string\" },\n      \"description\": \"Array of critical parameters still missing to complete booking (e.g., ['zip_code', 'problem']).\"\n    },\n    \"next_action\": {\n      \"type\": \"string\",\n      \"enum\": [\"ASK_CLARIFICATION\", \"COLLECT_ZIP\", \"COLLECT_APPOINTMENT_TIME\", \"ANSWER_FAQ\", \"CONFIRM_REQUEST\", \"HANDOFF_TO_HUMAN\", \"NO_ACTION\"],\n      \"description\": \"The logical next step n8n must take based on the gathered information.\"\n    },\n    \"replyText\": {\n      \"type\": \"string\",\n      \"description\": \"The polite, concise SMS reply (max 2-3 sentences) to send back, addressing their intent. Must contain DIY warnings if they asked for repair instructions.\"\n    }\n  },\n  \"required\": [\"intent\", \"confidence\", \"urgency\", \"customer_sentiment\", \"needs_human\", \"missing_information\", \"next_action\", \"replyText\"]\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        896,
+        512
+      ],
+      "id": "b97d2fb3-58f8-472d-a835-06ae6befd7b0",
+      "name": "OpenAI: Lead Qualification Agent"
+    },
+    {
+      "parameters": {
+        "model": "google/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        896,
+        704
+      ],
+      "id": "7c8c0023-103d-4259-b7f7-72aeda35e268",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "0lA90WGCrc7o18aY",
+          "name": "OpenRouter account 90"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// read output from previous node\nlet rawOutput = $input.item.json.output || \"\";\n\n// ২. cleaning the json\nrawOutput = rawOutput.replace(/```json/g, \"\").replace(/```/g, \"\").trim();\n\n// ৩. json parser safty fallback\ntry {\n  const parsedData = JSON.parse(rawOutput);\n  return parsedData; // return direct root leverl objects\n} catch (error) {\n  // send to human support agent\n  return {\n    error: \"Failed to parse OpenAI JSON output\",\n    rawOutput: rawOutput,\n    replyText: \"Sorry, we are having trouble processing your request. Let me connect you to our office team.\",\n    next_action: \"HANDOFF_TO_HUMAN\",\n    needs_human: true,\n    urgency: \"Standard\",\n    confidence: 0.0,\n    missing_information: []\n  };\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        512
+      ],
+      "id": "3c745a57-5025-4015-916c-3e6006e50849",
+      "name": "JS: Parse OpenAI JSON"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "56a1d27f-3dfe-477b-a4e1-2d09676b9b1c",
+              "name": "issue_type",
+              "value": "={{ $json.sub_intent }}",
+              "type": "string"
+            },
+            {
+              "id": "77e30a18-570f-4cf0-924a-b9308e2d3496",
+              "name": "emergency_level",
+              "value": "={{ $json.urgency }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1472,
+        512
+      ],
+      "id": "38154ba3-c5c3-4251-baf0-54919d8bcf56",
+      "name": "Set: Option 5 Variables"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d0e84093-1858-432f-adc3-9a374079be45",
+              "leftValue": "={{\n  (() => {\n    const reply = $('Edit Fields: Mock GHL Input').item.json.messageBody || '';\n    const isDeterministic = ['1', '2', '3', '4'].includes(reply.trim());\n    return !isDeterministic;\n  })()\n}}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1920,
+        64
+      ],
+      "id": "083f0ee6-8089-4147-a4f9-a19bca3fc745",
+      "name": "Switch: Route Next Step"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/conversations/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpMultipleHeadersAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "type",
+              "value": "SMS"
+            },
+            {
+              "name": "contactId",
+              "value": "={{ $('Edit Fields: Mock GHL Input').item.json.contactId }}"
+            },
+            {
+              "name": "message",
+              "value": "={{ $('JS: Parse OpenAI JSON').item.json.replyText }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2144,
+        -160
+      ],
+      "id": "7387c299-7392-4783-804e-5571801569b9",
+      "name": "HTTP Request: GHL Send AI Reply",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpMultipleHeadersAuth": {
+          "id": "ZJThdoJdT8glDv5A",
+          "name": "GoHighLevel API v2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/conversations/messages",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpMultipleHeadersAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "type",
+              "value": "SMS"
+            },
+            {
+              "name": "contactId",
+              "value": "={{ $('Edit Fields: Mock GHL Input').item.json.contactId }}"
+            },
+            {
+              "name": "message",
+              "value": "={{ \n  (() => {\n    let debugError = \"\"; // এরর ট্র্যাক করার জন্য\n    try {\n      // ১. Name বের করা (সরাসরি বর্তমান ইনপুট থেকে)\n      let firstName = \"\";\n      try {\n        firstName = $json.contact?.firstName || $json.firstName || '';\n      } catch(e) {}\n      \n      // মক ডেটা থেকে \"(Example)\" লেখা থাকলে তা রিমুভ করা\n      firstName = firstName.replace(/\\(Example\\)\\s*/gi, '').trim();\n      \n      // ২. Config থেকে Custom Fields এর Key বের করা\n      let issueFieldKey = 'issue_type';\n      let addressKey = 'service_address';\n      let emergencyKey = 'emergency_level';\n      \n      try {\n        const configObj = $('Execute Workflow: Fetch Config').first().json;\n        if (configObj?.crm?.customFields) {\n           issueFieldKey = configObj.crm.customFields.issue_type || issueFieldKey;\n           addressKey = configObj.crm.customFields.service_address || addressKey;\n           emergencyKey = configObj.crm.customFields.emergency_level || emergencyKey;\n        }\n      } catch(e) { debugError += \"[Config missing] \"; }\n\n      // ৩. Custom Fields এর ভ্যালু বের করা\n      let customFields = [];\n      try {\n        if ($json.contact?.customFields) {\n           customFields = $json.contact.customFields;\n        } else {\n           const ghlUpdate = $('HTTP Request: GHL Update Contact Fields').first().json;\n           if (ghlUpdate?.contact?.customFields) {\n             customFields = ghlUpdate.contact.customFields;\n           }\n        }\n      } catch(e) { debugError += \"[Custom Fields missing] \"; }\n\n      if (!Array.isArray(customFields)) {\n        customFields = [];\n      }\n\n      const getField = (key) => {\n        const f = customFields.find(x => x.id === key || x.key === key);\n        return f && f.value ? f.value : null;\n      };\n\n      const issue = getField(issueFieldKey) || 'your request';\n      const address = getField(addressKey);\n      const emergency = getField(emergencyKey);\n      \n      // ৪. মিসিং ডেটা ক্যালকুলেট করা\n      const missing = [];\n      if (!firstName) missing.push('full name');\n      if (!address) missing.push('service address');\n      if (!emergency) missing.push('urgency level (is this an emergency?)');\n      \n      // যদি সব ডেটা থাকে\n      if (missing.length === 0) {\n          return firstName \n            ? `Got it, ${firstName}! We have all your details. Let me check the schedule for you.` \n            : `Got it! We have all your details. Let me check the schedule for you.`;\n      }\n      \n      // ৫. ডাইনামিক মেসেজ জেনারেট করা\n      const greeting = firstName ? `Got it, ${firstName}!` : \"Got it!\";\n      const intro = `We can definitely help you with ${issue.toLowerCase()}.`;\n      \n      const lastElement = missing.pop();\n      const requestDetails = missing.length > 0 ? `${missing.join(', ')} and ${lastElement}` : lastElement;\n      \n      return `${greeting} ${intro} To get a technician scheduled, please reply with your ${requestDetails}.`;\n      \n    } catch (err) {\n      // যদি কোড ব্রেক করে তবে এবার আসল এরর মেসেজটি দেখাবে\n      return \"Code Error: \" + err.message + \" | Debug: \" + debugError;\n    }\n  })() \n}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2160,
+        288
+      ],
+      "id": "dc792296-0769-421b-bc66-eaa2d3b15888",
+      "name": "HTTP Request: GHL Send Manual Menu Reply",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "httpMultipleHeadersAuth": {
+          "id": "ZJThdoJdT8glDv5A",
+          "name": "GoHighLevel API v2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2368,
+        64
+      ],
+      "id": "2b6aa37b-8383-42ec-b412-57bec0928adc",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ \n  (() => {\n    try {\n      \n      if ($('JS: Parse OpenAI JSON').isExecuted) {\n        return $('JS: Parse OpenAI JSON').first().json.needs_human === true;\n      }\n      return false; \n    } catch (e) {\n      return false;\n    }\n  })() \n}}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "f2fc6f04-f074-47d0-958e-6c067a45c976"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Human Handoff"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "3e974a89-1a1b-455b-9d73-e1f159907e27",
+                    "leftValue": "={{ \n  (() => {\n    try {\n      if (!$('HTTP Request: GHL Update Contact Fields').isExecuted) return false;\n\n      \n      const ghlData = $('HTTP Request: GHL Update Contact Fields').first().json.contact;\n      const customFields = ghlData?.customFields || [];\n      \n      \n      let config = {};\n      if ($('Execute Workflow: Fetch Config').isExecuted) {\n         config = $('Execute Workflow: Fetch Config').first().json;\n      }\n      const iKey = config.crm?.customFields?.issue_type || 'issue_type';\n      const aKey = config.crm?.customFields?.service_address || 'service_address';\n      const eKey = config.crm?.customFields?.emergency_level || 'emergency_level';\n      \n      \n      const hasIssue = customFields.some(f => (f.id === iKey || f.key === iKey) && f.value && f.value.trim() !== \"\");\n      const hasAddress = customFields.some(f => (f.id === aKey || f.key === aKey) && f.value && f.value.trim() !== \"\");\n      const hasEmergency = customFields.some(f => (f.id === eKey || f.key === eKey) && f.value && f.value.trim() !== \"\");\n      const hasName = ghlData?.firstName && ghlData.firstName.trim() !== \"\";\n      \n      return hasIssue && hasAddress && hasEmergency && hasName;\n    } catch (e) {\n      return false;\n    }\n  })() \n}}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Lead Qualified"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": 1
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        2592,
+        64
+      ],
+      "id": "0ad56372-016e-486f-8d1f-70ff9bba16e5",
+      "name": "Switch: Evaluate Next Action"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://services.leadconnectorhq.com/contacts/{{$('Edit Fields: Mock GHL Input').item.json.contactId}}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpMultipleHeadersAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"tags\": [\"mc-needs-manual\"]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3120,
+        48
+      ],
+      "id": "0ea1c653-13ac-4b7a-9574-57d1839eae47",
+      "name": "HTTP Request: GHL Tag Needs Manual",
+      "credentials": {
+        "httpMultipleHeadersAuth": {
+          "id": "ZJThdoJdT8glDv5A",
+          "name": "GoHighLevel API v2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "DppvqzNJdekSRkul",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/DppvqzNJdekSRkul",
+          "cachedResultName": "WF_SUB_Update_Opportunity"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        2976,
+        320
+      ],
+      "id": "3ffdaf6c-f239-4e41-8d16-d22542621c78",
+      "name": "Execute: SUB_Update_Opportunity"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://services.leadconnectorhq.com/tasks/",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpMultipleHeadersAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"title\": \"URGENT: Human Handoff Requested\",\n  \"body\": \"Customer {{ $('Edit Fields: Mock GHL Input').item.json.name }} needs to speak with a human. Please check the conversation inbox immediately.\",\n  \"dueDate\": \"{{ new Date(Date.now() + 15 * 60 * 1000).toISOString() }}\",\n  \"contactId\": \"{{ $('Edit Fields: Mock GHL Input').item.json.contactId }}\",\n  \"assignedTo\": \"{{ $('Execute Workflow: Fetch Config').item.json.crm.assignedUserId }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3392,
+        32
+      ],
+      "id": "dacafbfd-1e70-45e2-b37c-a5cb422c33fc",
+      "name": "HTTP Request: GHL Create Urgent Task",
+      "credentials": {
+        "httpMultipleHeadersAuth": {
+          "id": "ZJThdoJdT8glDv5A",
+          "name": "GoHighLevel API v2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7f02a523-3e32-4858-97bc-d3a778398898",
+              "name": "contactId",
+              "value": "={{ $('Edit Fields: Mock GHL Input').item.json.contactId }}",
+              "type": "string"
+            },
+            {
+              "id": "1d74832f-c32b-4456-a9e8-f61363f78f7e",
+              "name": "locationId",
+              "value": "={{ $('Edit Fields: Mock GHL Input').item.json.locationId }}",
+              "type": "string"
+            },
+            {
+              "id": "5f80ee19-d11c-43bd-8fe5-c882b3020a6b",
+              "name": "contactName",
+              "value": "={{ $('Edit Fields: Mock GHL Input').item.json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "5824d933-4dde-4c6a-b5c0-babaefccedca",
+              "name": "targetStageName",
+              "value": "Lead Qualified",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2736,
+        304
+      ],
+      "id": "94a76f34-26b2-4297-b4e5-f5887e20dccd",
+      "name": "Set: Sub-Workflow Inputs"
+    }
+  ],
+  "pinData": {
+    "Webhook: Customer Reply": [
+      {
+        "json": {
+          "contactId": "jQdzhJiKLEl1Zpvb72Dq",
+          "contactPhone": "+13141236547",
+          "firstName": "Riley",
+          "lastName": "Bennett",
+          "messageBody": "My garage door is stuck with my car inside. Can you fix it today?",
+          "messageDirection": "inbound",
+          "locationId": "83UMxVMDM43ZisDnSjKI",
+          "timestamp": "2026-08-12T04:06:00Z"
+        }
+      }
+    ],
+    "Edit Fields: Mock GHL Input": [
+      {
+        "json": {
+          "contactId": "jQdzhJiKLEl1Zpvb72Dq",
+          "contactPhone": "+13141236547",
+          "name": "Riley Bennett",
+          "messageBody": "1",
+          "messageDirection": "inbound",
+          "locationId": "83UMxVMDM43ZisDnSjKI"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook: Customer Reply": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields: Mock GHL Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields: Mock GHL Input": {
+      "main": [
+        [
+          {
+            "node": "Execute Workflow: Fetch Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch: Check Reply Content": {
+      "main": [
+        [
+          {
+            "node": "Set: Option 1 Variables",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set: Option 2 Variables",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set: Option 3 Variables",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set: Option 4 Variables",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "OpenAI: Lead Qualification Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Workflow: Fetch Config": {
+      "main": [
+        [
+          {
+            "node": "Switch: Check Reply Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set: Option 1 Variables": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request: GHL Update Contact Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set: Option 2 Variables": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request: GHL Update Contact Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set: Option 3 Variables": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request: GHL Update Contact Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set: Option 4 Variables": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request: GHL Update Contact Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "OpenAI: Lead Qualification Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI: Lead Qualification Agent": {
+      "main": [
+        [
+          {
+            "node": "JS: Parse OpenAI JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JS: Parse OpenAI JSON": {
+      "main": [
+        [
+          {
+            "node": "Set: Option 5 Variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set: Option 5 Variables": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request: GHL Update Contact Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request: GHL Update Contact Fields": {
+      "main": [
+        [
+          {
+            "node": "Switch: Route Next Step",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch: Route Next Step": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request: GHL Send AI Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request: GHL Send Manual Menu Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request: GHL Send AI Reply": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request: GHL Send Manual Menu Reply": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Switch: Evaluate Next Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch: Evaluate Next Action": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request: GHL Tag Needs Manual",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set: Sub-Workflow Inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request: GHL Tag Needs Manual": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request: GHL Create Urgent Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set: Sub-Workflow Inputs": {
+      "main": [
+        [
+          {
+            "node": "Execute: SUB_Update_Opportunity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "9a66053b-368d-453c-a38e-777b5b913ace",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5f00bba974abf03cb5183d4d65f8a9645a781b04770df6a7d08284fca87d50b3"
+  },
+  "nodeGroups": [],
+  "id": "aSOufxL6seQ4WtkQ",
+  "tags": []
+}

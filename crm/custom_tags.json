@@ -1,0 +1,36 @@
+{
+  "systemTags": [
+    {
+      "tag": "mc-missed-call",
+      "description": "Applied instantly when an inbound call is missed to initiate the recovery trigger."
+    },
+    {
+      "tag": "mc-sms-sent",
+      "description": "Applied when the initial speed-to-lead auto-response SMS is dispatched."
+    },
+    {
+      "tag": "mc-ai-conversing",
+      "description": "CRITICAL TOGGLE: Applied initially to give AI permission to chat. Removing this tag acts as a Kill Switch to instantly mute the AI for manual takeover."
+    },
+    {
+      "tag": "mc-booked",
+      "description": "Applied once an appointment is successfully booked via the integration."
+    },
+    {
+      "tag": "mc-needs-manual",
+      "description": "Applied when human takeover is requested or AI encounters a low-confidence scenario."
+    },
+    {
+      "tag": "mc-review-requested",
+      "description": "Applied when the post-service Google review request SMS is sent."
+    },
+    {
+      "tag": "mc-review-completed",
+      "description": "Applied when the client successfully clicks the review link or leaves feedback."
+    },
+    {
+      "tag": "mc-lost",
+      "description": "Applied if the contact opt-outs, is unresponsive, or is marked as unqualified."
+    }
+  ]
+}
